@@ -2,6 +2,8 @@
 
 A memory game. Twelve dogs are shown. Pick each one once. After every pick the cards are shuffled. Pick a dog you have already picked and the score goes back to 0.
 
+![The Dog Memory game, a grid of twelve dog photos](docs/screenshot.jpg)
+
 Built for [The Odin Project](https://www.theodinproject.com/lessons/node-path-react-new-memory-card)'s React course.
 
 **Live:** https://gtdae.github.io/memory-card/
