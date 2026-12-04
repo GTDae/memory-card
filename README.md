@@ -1,16 +1,32 @@
-# React + Vite
+# Dog Memory
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A memory game. Twelve dogs are shown. Pick each one once. After every pick the cards are shuffled. Pick a dog you have already picked and the score goes back to 0.
 
-Currently, two official plugins are available:
+Built for [The Odin Project](https://www.theodinproject.com/lessons/node-path-react-new-memory-card)'s React course.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live:** https://gtdae.github.io/memory-card/
 
-## React Compiler
+## What it does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Fetches dog pictures from the [Dog API](https://dog.ceo/dog-api/), which needs no key, and keeps one card per breed.
+- Shows the current score and the best score. The best score is kept in the browser.
+- Shuffles the cards when they arrive and after every pick.
+- Says what happened after each pick, in a line screen readers announce.
+- Handles a failed fetch with a message and a Try again button.
 
-## Expanding the Oxlint configuration
+## How it is built
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `src/lib/` holds the logic with no React in it: `shuffle.js`, `dogs.js` and `bestScore.js`.
+- `src/App.jsx` holds the state and fetches in a `useEffect` whose clean-up cancels the request.
+- The score is not stored. It is the number of dogs picked so far.
+- `src/components/` has `Scoreboard`, `CardGrid` and `Card`. Styles are in `src/styles/`.
+
+## Run it
+
+```
+npm install
+npm run dev
+npm test
+```
+
+23 tests with Vitest and React Testing Library. The tests never call the real API.
